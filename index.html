@@ -17,7 +17,7 @@
             --accent: #f59e0b;
             --text-main: #f3f4f6;
             --text-muted: #9ca3af;
-            
+
             /* Couleurs spécifiques aux packs */
             --gold-color: #c59b27;
             --silver-color: #a3a3a3;
@@ -64,13 +64,13 @@
             top: 0;
             width: 100%;
             z-index: 1000;
-            background: rgba(6, 7, 10, 0.8);
+            background: rgba(6, 7, 10, 0.85);
             backdrop-filter: blur(16px);
             border-bottom: 1px solid var(--border-color);
         }
 
         .nav-container {
-            max-width: 1200px;
+            max-width: 1240px;
             margin: 0 auto;
             padding: 0.5rem 2rem;
             display: flex;
@@ -91,14 +91,14 @@
         }
 
         .logo-svg-nav {
-            height: 62px;
+            height: 60px;
             width: auto;
             display: block;
         }
 
         .nav-links {
             display: flex;
-            gap: 2.5rem;
+            gap: 1.7rem;
             list-style: none;
             align-items: center;
         }
@@ -106,11 +106,12 @@
         .nav-links a {
             color: var(--text-muted);
             text-decoration: none;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             font-weight: 500;
             position: relative;
             transition: color 0.3s ease;
             padding: 0.5rem 0;
+            white-space: nowrap;
         }
 
         .nav-links a::after {
@@ -135,18 +136,46 @@
         .btn-register {
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             color: white !important;
-            padding: 0.65rem 1.6rem;
+            padding: 0.65rem 1.5rem;
             border-radius: 50px;
             font-weight: 600 !important;
             box-shadow: 0 4px 20px rgba(79, 70, 229, 0.3);
             text-decoration: none;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-register::after {
+            display: none !important;
         }
 
         .btn-register:hover {
             transform: translateY(-2px);
             box-shadow: 0 6px 25px rgba(79, 70, 229, 0.5);
             filter: brightness(1.1);
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 0.65rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent);
+            color: #fff;
+            transform: translateY(-2px);
         }
 
         /* Hero Section */
@@ -221,6 +250,14 @@
             font-size: 1.2rem;
             font-weight: 600;
             color: #fff;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
         }
 
         /* Section Layouts */
@@ -310,6 +347,7 @@
             justify-content: center;
             font-weight: 600;
             font-size: 0.95rem;
+            flex-shrink: 0;
         }
 
         .session-card h4 {
@@ -368,6 +406,152 @@
             font-size: 1.8rem;
             color: var(--accent);
             font-weight: 700;
+        }
+
+        /* Scientific Program Section */
+        .program-wrapper {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 28px;
+            padding: 3rem;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .program-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .day-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 1.8rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .day-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .day-card:hover {
+            border-color: rgba(79, 70, 229, 0.35);
+            transform: translateY(-3px);
+        }
+
+        .day-badge {
+            display: inline-block;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .day-card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.35rem;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        .day-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            color: #d1d5db;
+            font-size: 0.92rem;
+        }
+
+        .day-list li {
+            display: flex;
+            gap: 0.6rem;
+            align-items: baseline;
+        }
+
+        .day-time {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
+        .program-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            padding: 1.2rem 1.6rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 16px 16px 0 0;
+            border-bottom: none;
+        }
+
+        .program-toolbar-title {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            color: #fff;
+            letter-spacing: 0.5px;
+        }
+
+        .program-toolbar-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .pdf-viewer-container {
+            width: 100%;
+            height: 820px;
+            border: 1px solid var(--border-color);
+            border-radius: 0 0 16px 16px;
+            overflow: hidden;
+            background: #0d101b;
+            position: relative;
+        }
+
+        .pdf-viewer-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        .pdf-fallback {
+            padding: 3rem 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            gap: 1.2rem;
+        }
+
+        .program-mobile-note {
+            margin-top: 1rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
         }
 
         /* Topics Section */
@@ -561,12 +745,12 @@
         .scientific-section {
             margin-top: 5rem;
         }
-        
+
         .scientific-section .name-item {
             border-left-color: var(--secondary);
         }
 
-        /* New Native HTML/CSS Sponsorship Packages Section */
+        /* Sponsorship Packages Section */
         .packages-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -592,7 +776,6 @@
             box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
         }
 
-        /* Specific subtle card adjustments based on the image style */
         .package-card.gold-pkg { border-color: rgba(197, 155, 39, 0.2); }
         .package-card.silver-pkg { border-color: rgba(163, 163, 163, 0.2); }
         .package-card.bronze-pkg { border-color: rgba(160, 92, 51, 0.2); }
@@ -609,7 +792,6 @@
             align-items: center;
         }
 
-        /* Medals designed purely in CSS with metallic gradients */
         .medal {
             width: 90px;
             height: 90px;
@@ -641,7 +823,7 @@
             color: #3b2a00;
             text-shadow: 0 1px 1px rgba(255, 255, 255, 0.4);
         }
-        
+
         .silver-pkg .medal {
             background: radial-gradient(circle at 30% 30%, #ffffff 0%, #a3a3a3 65%, #525252 100%);
             color: #262626;
@@ -654,7 +836,6 @@
             text-shadow: 0 1px 1px rgba(255, 255, 255, 0.3);
         }
 
-        /* Wreath Effect inside CSS Medals */
         .medal-wreath {
             position: absolute;
             width: 74px;
@@ -684,7 +865,6 @@
             line-height: 1.4;
         }
 
-        /* Custom Vector Checklist Badges mimicking the original graphic */
         .check-icon {
             width: 18px;
             height: 18px;
@@ -710,7 +890,7 @@
         .gold-pkg .check-icon { background-color: var(--gold-color); }
         .silver-pkg .check-icon { background-color: var(--silver-color); }
         .bronze-pkg .check-icon { background-color: var(--bronze-color); }
-        
+
         .gold-pkg .check-icon::after { border-color: #3b2a00; }
         .silver-pkg .check-icon::after { border-color: #262626; }
         .bronze-pkg .check-icon::after { border-color: #2b1406; }
@@ -785,18 +965,27 @@
         }
 
         /* Responsive Layout optimization */
+        @media (max-width: 1080px) {
+            .nav-links {
+                gap: 1.2rem;
+            }
+            .nav-links a {
+                font-size: 0.85rem;
+            }
+        }
+
         @media (max-width: 992px) {
             .about-grid {
                 grid-template-columns: 1fr;
                 gap: 3rem;
                 padding: 2.5rem;
             }
+            .nav-links {
+                display: none;
+            }
         }
 
         @media (max-width: 768px) {
-            .nav-links {
-                display: none; /* Mobile optimization */
-            }
             .hero h1 {
                 font-size: 2.4rem;
             }
@@ -808,11 +997,93 @@
                 gap: 1.8rem;
                 padding: 1.5rem;
             }
-            .committee-box {
-                padding: 2rem 1.5rem;
+            .committee-box, .program-wrapper {
+                padding: 2rem 1.2rem;
+            }
+            .pdf-viewer-container {
+                height: 550px;
             }
             .section-title {
                 font-size: 1.9rem;
+            }
+        }
+
+        /* Old/Updated Value Styling */
+        .date-old {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+            opacity: 0.6;
+            margin-bottom: 0.35rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 0.2rem 0.65rem;
+            border-radius: 50px;
+            background: rgba(245, 158, 11, 0.14);
+            color: var(--accent);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            font-weight: 600;
+            margin-top: 0.6rem;
+        }
+
+        .fee-old {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+            opacity: 0.55;
+            margin-bottom: 0.2rem;
+            font-weight: 500;
+        }
+
+        .fee-badge {
+            display: inline-block;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 0.2rem 0.65rem;
+            border-radius: 50px;
+            background: rgba(79, 70, 229, 0.18);
+            color: #a5b4fc;
+            border: 1px solid rgba(99, 102, 241, 0.35);
+            font-weight: 600;
+            margin-top: 0.8rem;
+        }
+
+        /* Mobile Menu Button */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 0.45rem 0.7rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.3rem;
+            line-height: 1;
+        }
+
+        @media (max-width: 992px) {
+            .menu-toggle {
+                display: block;
+            }
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(6, 7, 10, 0.97);
+                backdrop-filter: blur(16px);
+                padding: 1.5rem 2rem;
+                gap: 1.1rem;
+                border-bottom: 1px solid var(--border-color);
             }
         }
     </style>
@@ -840,9 +1111,11 @@
                     </defs>
                 </svg>
             </a>
+            <button class="menu-toggle" aria-label="Toggle Menu" onclick="document.querySelector('.nav-links').classList.toggle('active')">&#9776;</button>
             <ul class="nav-links">
                 <li><a href="#about">About</a></li>
                 <li><a href="#dates">Important Dates</a></li>
+                <li><a href="#program">Program</a></li>
                 <li><a href="#topics">Topics</a></li>
                 <li><a href="#fees">Fees</a></li>
                 <li><a href="#committees">Committees</a></li>
@@ -854,7 +1127,7 @@
 
     <section class="hero" id="home">
         <div class="hero-content">
-            
+
             <svg class="logo-svg-hero" viewBox="0 0 540 200" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <g filter="url(#heroGlow)">
                     <path d="M120,45 C55,45 35,100 35,135 C35,170 65,185 85,185 C60,175 52,150 52,130 C52,90 85,60 120,60 C125,60 130,61 135,62 C130,53 125,47 120,45 Z" fill="#F3F4F6"/>
@@ -872,10 +1145,10 @@
                     </filter>
                 </defs>
             </svg>
-            
+
             <p class="hero-tagline">Exploring Fundamental Ideas | Driving Real-World Impact</p>
             <h1>National Conference on Advances in Theoretical Physics and Applications</h1>
-            
+
             <div class="hero-meta">
                 <div class="meta-item">
                     <p class="meta-label">Date</p>
@@ -887,11 +1160,14 @@
                 </div>
                 <div class="meta-item">
                     <p class="meta-label">Organized By</p>
-                    <p class="meta-value" style="font-size: 1rem; font-weight: 500; color: var(--text-muted);">  LTPD & Faculty of Physics (USTHB) </p>
+                    <p class="meta-value" style="font-size: 1rem; font-weight: 500; color: var(--text-muted);">LTPD &amp; Faculty of Physics (USTHB)</p>
                 </div>
             </div>
 
-            <a href="https://forms.gle/zMY3MmXtRhwGNSTj7" target="_blank" class="btn-register" style="padding: 1.1rem 3rem; font-size: 1.1rem; display: inline-block; margin-top: 1rem;">Register & Submit Abstract</a>
+            <div class="hero-actions">
+                <a href="https://forms.gle/zMY3MmXtRhwGNSTj7" target="_blank" class="btn-register" style="padding: 1.05rem 2.6rem; font-size: 1.05rem;">Register &amp; Submit Abstract</a>
+                <a href="#program" class="btn-outline" style="padding: 1.05rem 2.4rem; font-size: 1.05rem;">View Scientific Program</a>
+            </div>
         </div>
     </section>
 
@@ -904,7 +1180,7 @@
                 <br>
                 <p>It is hoped that the conference will make a substantial contribution to fundamental research as well as to the application of theoretical knowledge in key economic sectors. The conference aims to provide a forum for consultation and dialogue between the scientific community and its various partners regarding the challenges and advances in these areas.</p>
             </div>
-            
+
             <div class="sessions-container">
                 <h3 style="font-family: 'Cinzel', serif; font-size: 1.3rem; color: #fff; margin-bottom: 0.5rem; text-align: center; letter-spacing: 1px;">Conference Sessions</h3>
                 <div class="session-card">
@@ -913,7 +1189,7 @@
                 </div>
                 <div class="session-card">
                     <div class="session-num">2</div>
-                    <h4>Invited & Contributed Talks</h4>
+                    <h4>Invited &amp; Contributed Talks</h4>
                 </div>
                 <div class="session-card">
                     <div class="session-num">3</div>
@@ -928,12 +1204,90 @@
         <div class="dates-grid">
             <div class="date-card">
                 <div class="date-title">Deadline Submission</div>
+                <div class="date-old">15/09/2026</div>
                 <div class="date-value">25/10/2026</div>
+                <span class="status-badge">Extended</span>
             </div>
             <div class="date-card">
                 <div class="date-title">Notification of Acceptance</div>
+                <div class="date-old">01/11/2026</div>
                 <div class="date-value">09/11/2026</div>
+                <span class="status-badge">Updated</span>
             </div>
+        </div>
+    </section>
+
+    <section id="program">
+        <h2 class="section-title">Scientific Program</h2>
+        <div class="program-wrapper">
+
+            <div class="program-highlights">
+                <div class="day-card">
+                    <span class="day-badge">Day 1</span>
+                    <h3>Tuesday, December 1st, 2026</h3>
+                    <ul class="day-list">
+                        <li><span class="day-time">08h00 – 09h30</span><span>Welcome, Registration &amp; Official Opening Ceremony</span></li>
+                        <li><span class="day-time">09h30 – 10h20</span><span>Plenary Lecture — Pr. Djamel Mimouni</span></li>
+                        <li><span class="day-time">10h20 – 11h10</span><span>Poster Session (P.01 – P.100) &amp; Press Briefing</span></li>
+                        <li><span class="day-time">11h10 – 13h10</span><span>Thematic Lectures (Conference Room)</span></li>
+                        <li><span class="day-time">14h00 – 17h00</span><span>Parallel Oral Sessions, Workshop 1 &amp; Poster Session</span></li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <span class="day-badge">Day 2</span>
+                    <h3>Wednesday, December 2nd, 2026</h3>
+                    <ul class="day-list">
+                        <li><span class="day-time">09h00 – 09h40</span><span>Plenary Lecture — Pr. Emeritus Mustapha Maamache</span></li>
+                        <li><span class="day-time">09h40 – 11h00</span><span>Parallel Thematic Lectures (Conference &amp; Bendjebellah Rooms)</span></li>
+                        <li><span class="day-time">11h00 – 11h40</span><span>Coffee Break &amp; Poster Session (P.101 – P.139)</span></li>
+                        <li><span class="day-time">11h40 – 15h25</span><span>Thematic Lectures, Parallel Oral Talks &amp; Workshop 2</span></li>
+                        <li><span class="day-time">16h00 – 16h30</span><span>Official Closing Ceremony</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="program-toolbar">
+                <div class="program-toolbar-title">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                    <span>Full Scientific Program &amp; Poster Schedule (PDF)</span>
+                </div>
+                <div class="program-toolbar-actions">
+                    <a href="NCATPA_2026_Program.pdf" target="_blank" class="btn-outline">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                            <polyline points="15 3 21 3 21 9"></polyline>
+                            <line x1="10" y1="14" x2="21" y2="3"></line>
+                        </svg>
+                        Open Fullscreen
+                    </a>
+                    <a href="NCATPA_2026_Program.pdf" download="NCATPA_2026_Scientific_Program.pdf" class="btn-register">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Download PDF
+                    </a>
+                </div>
+            </div>
+
+            <div class="pdf-viewer-container">
+                <object class="pdf-viewer-frame" data="NCATPA_2026_Program.pdf#toolbar=1&amp;navpanes=0&amp;scrollbar=1" type="application/pdf">
+                    <div class="pdf-fallback">
+                        <p>Your browser cannot display the embedded PDF directly.</p>
+                        <a href="NCATPA_2026_Program.pdf" download="NCATPA_2026_Scientific_Program.pdf" class="btn-register">Download Scientific Program (PDF)</a>
+                    </div>
+                </object>
+            </div>
+            <p class="program-mobile-note">Scroll inside the viewer above to browse all 10 pages, or use the buttons to open fullscreen / download.</p>
+
         </div>
     </section>
 
@@ -985,15 +1339,19 @@
             <div class="fee-card">
                 <div class="fee-category">PhD Students</div>
                 <div>
+                    <div class="fee-old">2,500 DA</div>
                     <div class="fee-amount">1,500</div>
                     <div class="fee-currency">DA</div>
+                    <span class="fee-badge">Reduced Fee</span>
                 </div>
             </div>
             <div class="fee-card">
                 <div class="fee-category">Teachers / Researchers</div>
                 <div>
+                    <div class="fee-old">6,000 DA</div>
                     <div class="fee-amount">4,000</div>
                     <div class="fee-currency">DA</div>
+                    <span class="fee-badge">Reduced Fee</span>
                 </div>
             </div>
             <div class="fee-card">
@@ -1009,7 +1367,7 @@
     <section id="committees">
         <h2 class="section-title">Conference Committees</h2>
         <div class="committee-box">
-            
+
             <div class="chairs-grid">
                 <div class="chair-card">
                     <p class="chair-role">Honorary Chair</p>
@@ -1025,7 +1383,6 @@
                 <h3 class="committee-sub-title">Organizing Committee</h3>
                 <div class="names-list">
                     <div class="name-item"><strong>Dr. CHERFI Yacine</strong> (Chair)</div>
-					<div class="name-item">Prof. OUDIH Mohamed Réda</div>
                     <div class="name-item">Dr. BENKHELIFA El Amine</div>
                     <div class="name-item">Dr. BOUDIAF Amina</div>
                     <div class="name-item">Dr. BOUDJEMA Radia</div>
@@ -1033,6 +1390,8 @@
                     <div class="name-item">Dr. BOUZIT Omar</div>
                     <div class="name-item">Dr. CHABANE Lamia</div>
                     <div class="name-item">Dr. CHERFI Rabah</div>
+                    <div class="name-item">Mrs. KHELIL Meriem</div>
+                    <div class="name-item">Pr. OUDIH Mohamed Réda</div>
                     <div class="name-item">Dr. OUHACHI Meriem</div>
                 </div>
             </div>
@@ -1040,31 +1399,39 @@
             <div class="scientific-section">
                 <h3 class="committee-sub-title">Scientific Committee</h3>
                 <div class="names-list">
-                    <div class="name-item"><strong>Prof. Emerita ALLAL Nassima-Hosni</strong> (Chair) (USTHB)</div>
-                    <div class="name-item">Prof. Emeritus KELLOU Abdelhamid (USTHB)</div>
-                    <div class="name-item">Prof. AIT El DJOUDI Amel (ENS KOUBA)</div>
-                    <div class="name-item">Prof. AIT GOUGAM Leila (USTHB)</div>
-                    <div class="name-item">Prof. AKSOUH Base (USTHB)</div>
-                    <div class="name-item">Prof. AMOUR Rabie (USTHB)</div>
-                    <div class="name-item">Prof. ANNOU Rachid (USTHB)</div>
-                    <div class="name-item">Prof. BACHA Mustapha (USTHB)</div>
-                    <div class="name-item">Prof. BENAROUS Mohamed (Univ. Chlef)</div>
-                    <div class="name-item">Prof. BENCHOUK Chafik (USTHB)</div>
-                    <div class="name-item">Prof. BOULDJEDRI Abdelhamid (Univ. Batna)</div>
-                    <div class="name-item">Prof. BOUTKEDJIRT Tarek (USTHB)</div>
-                    <div class="name-item">Prof. CHERBAL Omar (USTHB)</div>
-                    <div class="name-item">Prof. DJEBLI Mourad (ENSM)</div>
-                    <div class="name-item">Prof. GALLOUZE Malika (USTHB)</div>
-                    <div class="name-item">Prof. HACHEMANE Mahmoud (USTHB)</div>
-                    <div class="name-item">Prof. HOUAMER Salim (Univ. Setif 1)</div>
-                    <div class="name-item">Prof. KECHIDI ZIANE (ENSTSA)</div>
-                    <div class="name-item">Prof. KELLOU Abdelhafid (USTHB)</div>
-                    <div class="name-item">Prof. KOUADIK Smain (Univ. Médéa)</div>
-                    <div class="name-item">Prof. MAAMACHE Mustapha (Univ. Setif 1)</div>
-                    <div class="name-item">DR. NAIT AMMOUR Samir (CRAAG)</div>
-                    <div class="name-item">Prof. RAHAL Abla (USTHB)</div>
+                    <div class="name-item"><strong>Pr. Emerita ALLAL Nassima</strong> (Chair) (USTHB)</div>
+                    <div class="name-item">Pr. AIT El DJOUDI Amel (ENS Kouba)</div>
+                    <div class="name-item">Pr. AIT GOUGAM Leila (USTHB)</div>
+                    <div class="name-item">Pr. AKSOUH Mohamed (USTHB)</div>
+                    <div class="name-item">Pr. AMOUR Rabie (USTHB)</div>
+                    <div class="name-item">Pr. ANNOU Rachid (USTHB)</div>
+                    <div class="name-item">Pr. BACHA Mustapha (USTHB)</div>
+                    <div class="name-item">Dr. BELHOUT Amel (USTHB)</div>
+                    <div class="name-item">Pr. BENAROUS Mohamed (Univ. Chlef)</div>
+                    <div class="name-item">Pr. BENCHOUK Chafik (USTHB)</div>
+                    <div class="name-item">Dr. BENSAID Abdelhakim (USTHB)</div>
+                    <div class="name-item">Dr. BOUDERBA Yasmina (USTHB)</div>
+                    <div class="name-item">Pr. BOULDJEDRI Abdelhamid (Univ. Batna)</div>
+                    <div class="name-item">Pr. BOUTKEDJIRT Tarek (USTHB)</div>
+                    <div class="name-item">Pr. CHERBAL Omar (USTHB)</div>
+                    <div class="name-item">Pr. DJEBLI Mourad (ENSM)</div>
+                    <div class="name-item">Dr. FOUKA Mourad (CRAAG)</div>
+                    <div class="name-item">Pr. GALLOUZE Malika (USTHB)</div>
+                    <div class="name-item">Pr. HACHEMANE Mahmoud (USTHB)</div>
+                    <div class="name-item">Pr. HOUAMER Salim (Univ. Setif 1)</div>
+                    <div class="name-item">Pr. KECHIDI Ziane (ENSTSA)</div>
+                    <div class="name-item">Pr. KELLOU Abdelhafid (USTHB)</div>
+                    <div class="name-item">Pr. Emeritus KELLOU Abdelhamid (USTHB)</div>
+                    <div class="name-item">Pr. KOUADIK Smain (Univ. Médéa)</div>
+                    <div class="name-item">Pr. Emeritus MAAMACHE Mustapha (Univ. Setif 1)</div>
+                    <div class="name-item">Dr. MARIF Hanane (USTHB)</div>
                     <div class="name-item">Dr. MOKHTARI Djamila (USTHB)</div>
-                    <div class="name-item">Dr. OURABAH Kamel (USTHB)</div>
+                    <div class="name-item">Dr. NAIT AMMOUR Samir (CRAAG)</div>
+                    <div class="name-item">Pr. NEMOUCHI Messaoud (USTHB)</div>
+                    <div class="name-item">Dr. RABAHI Lyacine (CRTI)</div>
+                    <div class="name-item">Pr. RAHAL Abla (USTHB)</div>
+                    <div class="name-item">Pr. ROUAIGUIA Laila (USTHB)</div>
+                    <div class="name-item">Pr. SALHI Yacine (USTHB)</div>
                 </div>
             </div>
 
@@ -1074,7 +1441,7 @@
     <section id="sponsors">
         <h2 class="section-title">Sponsorship Packages</h2>
         <div class="packages-grid">
-            
+
             <!-- GOLD PACKAGE -->
             <div class="package-card gold-pkg">
                 <div class="package-header">
@@ -1152,7 +1519,7 @@
                 <p>Algiers, Algeria</p>
             </div>
             <div class="footer-contact">
-                <p><strong>More Information & Queries:</strong></p>
+                <p><strong>More Information &amp; Queries:</strong></p>
                 <p>Email: <a href="mailto:nationalconferencenctpa@gmail.com">nationalconferencenctpa@gmail.com</a></p>
             </div>
         </div>
